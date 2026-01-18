@@ -1,0 +1,28 @@
+<p>list-customer works!</p>
+From Age:
+<select #from_age>
+    <option *ngFor="let age of arr_age">{{age}}</option>
+</select>
+To Age:
+<select #to_age>
+    <option *ngFor="let age of arr_age">{{age}}</option>
+</select>
+<button (click)="do_filter(+from_age.value,+to_age.value)">Filter</button>
+<table border="1">
+    <thead>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Picture</th>
+    </thead>
+    <tbody>
+        <tr *ngFor="let c of customers">
+            <td>{{c.id}}</td>
+            <td>{{c.name}}</td>
+            <td>{{c.age}}</td>
+            <td>
+                <img src="{{c.picture}}" width="50" height="50">
+            </td>
+        </tr>
+    </tbody>
+</table>
